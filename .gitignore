@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 evidence/precheck_result_*.json
 *.log
+evidence/solution_text.txt
+_pr_payload.json
