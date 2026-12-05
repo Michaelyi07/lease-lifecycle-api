@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo-root>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+tests/test_acceptance.py::test_c1_renewal_start_equals_day_after_expiry PASSED [  5%]
+tests/test_acceptance.py::test_renewal_amounts_come_exclusively_from_rule_function PASSED [ 11%]
+tests/test_acceptance.py::test_c2_workstation_vacant_day_after_termination PASSED [ 16%]
+tests/test_acceptance.py::test_c3_rollback_on_rule_failure PASSED        [ 22%]
+tests/test_acceptance.py::test_rollback_on_mid_operation_exception_change PASSED [ 27%]
+tests/test_edges.py::test_renewing_an_already_renewed_lease_is_rejected PASSED [ 33%]
+tests/test_edges.py::test_renewing_a_terminated_lease_is_rejected PASSED [ 38%]
+tests/test_edges.py::test_renewal_with_override_copies_terms_only_when_absent PASSED [ 44%]
+tests/test_edges.py::test_terminating_a_lease_whose_term_already_ended_is_rejected PASSED [ 50%]
+tests/test_edges.py::test_future_termination_date_gets_expiring_status PASSED [ 55%]
+tests/test_edges.py::test_reduction_targeting_occupied_seats_rejected_with_conflict_list PASSED [ 61%]
+tests/test_edges.py::test_reduction_of_vacant_seat_allowed_and_recorded PASSED [ 66%]
+tests/test_edges.py::test_expansion_adds_workstation_status_history_and_change_record PASSED [ 72%]
+tests/test_edges.py::test_outbox_event_published_per_operation PASSED    [ 77%]
+tests/test_edges.py::test_exclusion_constraint_blocks_overlapping_workstation_lease PASSED [ 83%]
+tests/test_edges.py::test_unknown_lease_returns_404 PASSED               [ 88%]
+tests/test_edges.py::test_termination_date_before_lease_start_rejected PASSED [ 94%]
+tests/test_edges.py::test_workstation_really_leasable_from_day_after_termination PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_acceptance.py::test_c1_renewal_start_equals_day_after_expiry
+  <venv>\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+tests/test_acceptance.py::test_c1_renewal_start_equals_day_after_expiry
+  <venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 18 passed, 2 warnings in 16.75s =======================

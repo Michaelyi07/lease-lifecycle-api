@@ -1,0 +1,10 @@
+[PASS] AC1 续约后新租约起租日等于原到期日次日
+       1 passed, 2 warnings in 3.60s
+[PASS] AC2 提前终止后对应工位在终止日次日变为空置
+       1 passed, 2 warnings in 2.78s
+[PASS] AC3 任一步骤失败时整体回滚
+       2 passed, 2 warnings in 3.86s
+[PASS] Edge cases (chain integrity / conflict list / future termination / constraint)
+       6 passed, 2 warnings in 6.53s
+============================================================
+ALL GATES: PASS

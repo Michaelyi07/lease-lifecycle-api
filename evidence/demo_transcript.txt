@@ -1,0 +1,19 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_lease_lifecycle, lease lifecycle tables (S2-SPACE-007)
+DATABASE_URL host/port: 127.0.0.1:5433/lease_lifecycle_test
+alembic upgrade head: done
+seeded: 1 lease (2026-01-01..2026-12-31, 2 workstations)
+renewal: new lease cf2e18e2-12e6-4254-95b2-77c368b9a0e4
+  start_date=2027-01-01 (original end 2026-12-31 + 1 day)
+  end_date=2027-12-31  monthly_rent_cents=120000
+expansion: change_type=expansion before=2 after=3 amount_delta_cents=120000
+termination: status=terminated days_of_use_in_termination_month=15
+  workstation status history row: status=available effective_from=2026-06-16 (termination date + 1 day)
+  workstation_status_as_of(ws1, 2026-06-15) = occupied
+  workstation_status_as_of(ws1, 2026-06-16) = available
+outbox events after the three operations: ['lease.renewed', 'lease.changed', 'lease.terminated']
+row counts before failure: {'workstations': 3, 'leases': 2, 'lease_workstations': 5, 'lease_change_records': 2, 'workstation_status_history': 7, 'outbox_events': 3}
+failure injected as expected: injected rule function failure
+row counts after failure:  {'workstations': 3, 'leases': 2, 'lease_workstations': 5, 'lease_change_records': 2, 'workstation_status_history': 7, 'outbox_events': 3}
+row-level assertion: lease/workstation/change-record/history/outbox all unchanged -> rollback verified
