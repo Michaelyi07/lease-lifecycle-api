@@ -56,7 +56,7 @@ tests/test_edges.py::test_unknown_lease_returns_404 PASSED               [ 88%]
 tests/test_edges.py::test_termination_date_before_lease_start_rejected PASSED [ 94%]
 tests/test_edges.py::test_workstation_really_leasable_from_day_after_termination PASSED [100%]
 
-======================= 18 passed, 2 warnings in 16.75s =======================
+======================= 18 passed, 2 warnings in 21.34s =======================
 ```
 
 Full raw output: `evidence/pytest_v_full.txt`.

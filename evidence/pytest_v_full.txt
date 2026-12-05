@@ -36,4 +36,4 @@ tests/test_acceptance.py::test_c1_renewal_start_equals_day_after_expiry
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 18 passed, 2 warnings in 16.75s =======================
+======================= 18 passed, 2 warnings in 21.34s =======================

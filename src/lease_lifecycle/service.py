@@ -60,8 +60,11 @@ class WorkstationAlreadyOnLeaseError(Exception):
     pass
 
 
-def _get_lease(session, lease_id: uuid.UUID) -> Lease:
-    lease = session.get(Lease, lease_id)
+def _get_lease(session, lease_id: uuid.UUID, *, lock: bool = False) -> Lease:
+    stmt = select(Lease).where(Lease.id == lease_id)
+    if lock:
+        stmt = stmt.with_for_update()
+    lease = session.scalar(stmt)
     if lease is None or lease.deleted_at is not None:
         raise LeaseNotFoundError(f"lease {lease_id} not found")
     return lease
@@ -82,7 +85,7 @@ def renew_lease(
     override: dict | None = None,
     created_by: uuid.UUID | None = None,
 ) -> Lease:
-    lease = _get_lease(session, lease_id)
+    lease = _get_lease(session, lease_id, lock=True)
 
     if lease.status == "terminated":
         raise LeaseNotActiveError("cannot renew a terminated lease")
@@ -170,7 +173,7 @@ def change_workstations(
     workstations_removed: list[uuid.UUID] | None = None,
     created_by: uuid.UUID | None = None,
 ) -> LeaseChangeRecord:
-    lease = _get_lease(session, lease_id)
+    lease = _get_lease(session, lease_id, lock=True)
     if lease.status == "terminated":
         raise LeaseNotActiveError("cannot change a terminated lease")
 
@@ -281,7 +284,7 @@ def terminate_lease(
     reason: str,
     created_by: uuid.UUID | None = None,
 ) -> LeaseChangeRecord:
-    lease = _get_lease(session, lease_id)
+    lease = _get_lease(session, lease_id, lock=True)
     if lease.status == "terminated":
         raise LeaseNotActiveError("lease is already terminated")
     if termination_date < lease.start_date:
@@ -300,12 +303,17 @@ def terminate_lease(
     lease.termination_date = termination_date
     lease.termination_reason = reason
 
+    # row locks inside the transaction: concurrent lifecycle operations on the
+    # same lease serialize here, and the exclusion constraint stays the
+    # authoritative DB-level guarantee for seat occupancy
     rows = list(
         session.scalars(
-            select(LeaseWorkstation).where(
+            select(LeaseWorkstation)
+            .where(
                 LeaseWorkstation.lease_id == lease.id,
                 LeaseWorkstation.deleted_at.is_(None),
             )
+            .with_for_update()
         )
     )
     release_from = termination_date + timedelta(days=1)

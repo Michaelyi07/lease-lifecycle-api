@@ -73,6 +73,13 @@ export DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:5433/lease_lifecycle
 .venv/Scripts/python -m uvicorn --factory lease_lifecycle.routes:create_app --port 8000
 ```
 
+Note on the exclusion constraint: it uses `EXCLUDE USING gist` and therefore
+requires the `btree_gist` extension, which migration 0001 installs itself with
+`CREATE EXTENSION IF NOT EXISTS btree_gist`. `btree_gist` ships with every
+standard PostgreSQL distribution as part of contrib — including the EDB
+binaries used for the recorded verification (PostgreSQL 16.9) — so no extra
+package installation is needed.
+
 ## Testing
 
 ```bash

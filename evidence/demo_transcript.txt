@@ -4,7 +4,7 @@ INFO  [alembic.runtime.migration] Running upgrade  -> 0001_lease_lifecycle, leas
 DATABASE_URL host/port: 127.0.0.1:5433/lease_lifecycle_test
 alembic upgrade head: done
 seeded: 1 lease (2026-01-01..2026-12-31, 2 workstations)
-renewal: new lease cf2e18e2-12e6-4254-95b2-77c368b9a0e4
+renewal: new lease eab78368-a672-4101-8c2a-b9240a61aafe
   start_date=2027-01-01 (original end 2026-12-31 + 1 day)
   end_date=2027-12-31  monthly_rent_cents=120000
 expansion: change_type=expansion before=2 after=3 amount_delta_cents=120000
